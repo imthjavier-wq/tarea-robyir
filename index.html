@@ -3,25 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechBlog - Lo Último en Tecnología</title>
+    <title>TechBlog - Tarea: GET vs POST</title>
+    <style>
+        /* Estilos básicos para mantener la estructura visual */
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; color: #333; }
+        header, footer { background: #222; color: #fff; padding: 20px; text-align: center; }
+        nav { background: #444; color: #fff; padding: 10px; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; gap: 15px; }
+        nav a { color: #fff; text-decoration: none; font-weight: bold; }
+        main { display: flex; flex-wrap: wrap; max-width: 1200px; margin: 20px auto; padding: 0 20px; gap: 20px; }
+        section { flex: 3; min-width: 300px; }
+        aside { flex: 1; min-width: 250px; background: #f4f4f4; padding: 20px; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #ddd; }
+        .alerta-seguridad { background: #fff3cd; color: #856404; padding: 15px; border-left: 5px solid #ffeeba; margin-top: 20px; }
+        .form-busqueda { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .form-busqueda input { padding: 8px; border: 1px solid #ccc; }
+        .form-busqueda button { padding: 10px; background: #0056b3; color: #fff; border: none; cursor: pointer; }
+        .form-busqueda button:hover { background: #004494; }
+    </style>
 </head>
 <body>
 
     <!-- Cabecera del sitio -->
     <header id="inicio">
         <div class="logo">
-            <!-- Texto simulado del logotipo -->
             <strong>[TechBlog]</strong>
         </div>
         <h1>El Blog de los Apasionados por los Sistemas y la Programación</h1>
     </header>
 
-    <!-- Menú de Navegación con anclajes internos -->
+    <!-- Menú de Navegación -->
     <nav>
         <ul>
             <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#articulos">Artículos</a></li>
-            <li><a href="#tutoriales">Tutoriales</a></li>
+            <li><a href="#investigacion">Investigación HTTP</a></li>
             <li><a href="#contacto">Contacto</a></li>
         </ul>
     </nav>
@@ -29,51 +46,72 @@
     <!-- Área Principal de la Landing Page -->
     <main>
         
-        <!-- Sección de Artículos Destacados -->
-        <section id="articulos">
-            <h2>Artículos Destacados</h2>
+        <!-- Sección con la Tarea / Investigación -->
+        <section id="investigacion">
+            <h2>Asignación: Métodos de Envío de Datos HTTP</h2>
             
             <article>
-                <h1>El Impacto de la Inteligencia Artificial en el Análisis de Sistemas</h1>
+                <h3>Análisis Comparativo entre GET y POST</h3>
                 <p class="meta-data">
-                    Por: <strong>Jesús Pérez</strong> | Fecha: <time datetime="2026-06-24">24 de Junio de 2026</time>
+                    Por: <strong>Jesús Pérez</strong> | Fecha: <time datetime="2026-07-25">25 de Julio de 2026</time>
                 </p>
                 
-                <h2>Introducción al Desarrollo Moderno</h2>
-                <p>El desarrollo de software actual exige que las aplicaciones sean rápidas, accesibles y fáciles de indexar por los motores de búsqueda.</p>
+                <h4>Principales Diferencias</h4>
+                <p>En la arquitectura de sistemas cliente-servidor, la forma en que los datos viajan es fundamental para la eficiencia y la seguridad. Estas son las diferencias clave:</p>
                 
-                <h3>El Rol Clave de la Semántica</h3>
-                <p>Las arquitecturas de sistemas de información exitosas no solo se enfocan en el backend, sino también en cómo se estructuran los datos de cara al cliente.</p>
-                
-                <h4>Beneficios Directos</h4>
-                <p>Al implementar buenas prácticas desde el inicio, reducimos costos de mantenimiento técnico a largo plazo.</p>
-                
-                <h5>Herramientas de Auditoría</h5>
-                <p>El uso de herramientas automatizadas nos ayuda a validar si los estándares semánticos se cumplen correctamente en producción.</p>
-                
-                <h6>Conclusión</h6>
-                <p>Escribir código limpio y con significado estructural es una responsabilidad fundamental de todo programador y analista de sistemas.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Método GET</th>
+                            <th>Método POST</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Transmisión de datos</strong></td>
+                            <td>Viajan adjuntos al final de la URL (ej. <code>?busqueda=redes</code>).</td>
+                            <td>Viajan ocultos en el cuerpo (body) de la petición HTTP.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Límites de tamaño</strong></td>
+                            <td>Limitado por la longitud máxima de la URL (aprox. 2048 caracteres).</td>
+                            <td>Sin límite práctico, ideal para enviar textos largos o archivos pesados.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Historial y Caché</strong></td>
+                            <td>Los parámetros quedan guardados en el historial del navegador.</td>
+                            <td>No se guardan en el historial ni pueden ser cacheados fácilmente.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Propósito (Semántica)</strong></td>
+                            <td>Diseñado para <em>solicitar</em> o leer información del servidor.</td>
+                            <td>Diseñado para <em>enviar</em> o modificar información en el servidor.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alerta-seguridad">
+                    <h4>Manejo de Datos Sensibles (Contraseñas)</h4>
+                    <p>Si se requiere enviar información confidencial, como una <strong>contraseña</strong> o datos de autenticación, se debe usar <strong>exclusivamente el método POST</strong> (siempre acompañado de HTTPS).</p>
+                    <p><strong>¿Por qué?:</strong> Si se usa el método GET, la contraseña será visible en texto claro en la barra de direcciones del navegador. Esto significa que cualquier persona cerca de la pantalla puede verla, quedará almacenada en el historial de navegación local y, lo que es más crítico a nivel de sistemas, quedará registrada permanentemente en los archivos de log del servidor web y en los routers de la red.</p>
+                </div>
             </article>
         </section>
 
-        <!-- Sección de Tutoriales (Para dar soporte al enlace del menú) -->
-        <section id="tutoriales">
-            <h2>Guías y Tutoriales Técnicos</h2>
-            <p>Próximamente encontrarás tutoriales detallados sobre SQL, C# y configuración de servidores en la nube.</p>
-        </section>
-
-        <!-- Barra Lateral del Blog -->
+        <!-- Barra Lateral con la implementación del Formulario GET -->
         <aside>
-            <h3>Categorías Populares</h3>
-            <ul>
-                <li><a href="#">Desarrollo Web</a></li>
-                <li><a href="#">Bases de Datos</a></li>
-                <li><a href="#">Análisis de Sistemas</a></li>
-                <li><a href="#">Seguridad Informática</a></li>
-            </ul>
+            <h3>Buscador del Sistema</h3>
+            <p>Implementación del envío de datos mediante método GET desde el index:</p>
+            
+            <!-- Formulario usando el método GET solicitado -->
+            <form action="/buscar_datos" method="GET" class="form-busqueda">
+                <label for="termino">Término a consultar:</label>
+                <input type="text" id="termino" name="q" placeholder="Ej: Topología de redes" required>
+                <button type="submit">Enviar Consulta (GET)</button>
+            </form>
 
-            <!-- Contenedor destinado a un anuncio publicitario -->
-            <div class="publicidad" style="border: 2px dashed #ccc; padding: 15px; margin-top: 20px; text-align: center;">
+            <div class="publicidad" style="border: 2px dashed #ccc; padding: 15px; margin-top: 30px; text-align: center;">
                 <p><small>Espacio Publicitario</small></p>
                 <p><strong>¡Aprende redes con los mejores cursos en línea!</strong></p>
             </div>
@@ -81,7 +119,7 @@
 
     </main>
 
-    <!-- Pie de Página con datos de contacto y copyright -->
+    <!-- Pie de Página -->
     <footer id="contacto">
         <p>Contacto del Administrador: <a href="mailto:jesus.perez@iutepi.edu">jesus.perez@iutepi.edu</a></p>
         <p>&copy; 2026 TechBlog. Todos los derechos reservados. Diseñado para Electiva II - IUTEPI.</p>
